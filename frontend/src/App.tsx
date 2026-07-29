@@ -27,13 +27,13 @@ function App() {
 
       if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(errorText || 'Failed to analyze contract');
+        throw new Error(errorText || 'Falha ao analisar o contrato');
       }
 
       const data: ContractAnalysis = await response.json();
       setAnalysis(data);
     } catch (err: any) {
-      setError(err.message || 'An unexpected error occurred.');
+      setError(err.message || 'Ocorreu um erro inesperado.');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -55,7 +55,7 @@ function App() {
           <h1 className={styles.title}>ContractMind</h1>
         </div>
         <p className={styles.subtitle}>
-          Upload legal contracts and let AI extract risks, summarize clauses, and simplify the legal jargon instantly.
+          Faça o upload de contratos jurídicos e deixe a IA extrair riscos, resumir cláusulas e simplificar o "juridiquês" instantaneamente.
         </p>
       </header>
 
@@ -76,7 +76,7 @@ function App() {
       </main>
 
       <footer className={styles.footer}>
-        <p>© {new Date().getFullYear()} ContractMind. Professional AI Contract Analysis.</p>
+        <p>© {new Date().getFullYear()} ContractMind. Análise Profissional de Contratos com IA.</p>
       </footer>
     </div>
   );

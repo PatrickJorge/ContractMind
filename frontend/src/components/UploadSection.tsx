@@ -31,7 +31,7 @@ export default function UploadSection({ onUpload, isLoading }: UploadSectionProp
       if (file.type === 'application/pdf') {
         onUpload(file);
       } else {
-        alert("Please upload a valid PDF file.");
+        alert("Por favor, envie um arquivo PDF válido.");
       }
     }
   };
@@ -69,19 +69,19 @@ export default function UploadSection({ onUpload, isLoading }: UploadSectionProp
         {isLoading ? (
           <div className={styles.content}>
             <Loader2 size={48} className={styles.spinner} />
-            <h3 className={styles.title}>Analyzing Contract...</h3>
-            <p className={styles.subtitle}>Our AI is reading and processing the legal terms.</p>
+            <h3 className={styles.title}>Analisando Contrato...</h3>
+            <p className={styles.subtitle}>Nossa IA está lendo e processando os termos jurídicos.</p>
           </div>
         ) : (
           <div className={styles.content}>
             <div className={styles.iconCircle}>
               <Upload size={32} />
             </div>
-            <h3 className={styles.title}>Upload your Contract (PDF)</h3>
-            <p className={styles.subtitle}>Drag and drop your file here, or click to browse</p>
+            <h3 className={styles.title}>Envie seu Contrato (PDF)</h3>
+            <p className={styles.subtitle}>Arraste e solte o arquivo aqui, ou clique para buscar</p>
             <button className={styles.uploadButton}>
               <FileText size={18} />
-              Select File
+              Selecionar Arquivo
             </button>
           </div>
         )}
