@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: contractmind-db
+    environment:
+      POSTGRES_DB: contractmind
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Password123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend/ContractMind.Api
+      dockerfile: Dockerfile
+    container_name: contractmind-backend
+    ports:
+      - "8081:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Database=contractmind;Username=postgres;Password=Password123!
+      - OPENAI_API_KEY=gsk_sua_chave_do_groq_aqui
+      - OPENAI_BASE_URL=https://api.groq.com/openai/v1
+      - OPENAI_MODEL=llama-3.1-8b-instant
+    depends_on:
+      - db
+    # We will pass the OpenAI API key via an environment variable locally
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: contractmind-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
