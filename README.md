@@ -69,7 +69,7 @@ O projeto segue uma arquitetura moderna conteinerizada, separando claramente as 
 
 ## 🧠 Destaques de Estudo e Decisões de Arquitetura
 
-Como este projeto tem foco educacional, algumas decisões técnicas notáveis foram tomadas:
+Como este projeto tem foco acadêmica, algumas decisões técnicas notáveis foram tomadas:
 
 1. **Integração Agnóstica de IA:** Em vez de depender do SDK `Azure.AI.OpenAI` que muitas vezes possui restrições de rotas para APIs de terceiros (como Groq), optamos por criar uma chamada crua usando `HttpClient`. Isso permite usar *qualquer* provedor compatível com a especificação da OpenAI, provendo extrema flexibilidade.
 2. **Docker Multi-Stage Build:** O `Dockerfile` do Frontend utiliza uma abordagem multi-estágio: ele utiliza a imagem do Node.js para rodar a build (compilação do TypeScript/Vite), mas o resultado final é copiado para uma imagem enxuta do **Nginx**. O container final possui apenas dezenas de megabytes, sendo altamente performático.
