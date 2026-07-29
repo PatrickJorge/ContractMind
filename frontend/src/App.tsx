@@ -18,8 +18,9 @@ function App() {
     formData.append('file', file);
 
     try {
-      // Points to our ASP.NET Core API
-      const response = await fetch('http://localhost:8081/api/contract/analyze', {
+      // Use the environment variable for production, or fallback to local port
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8081';
+      const response = await fetch(`${apiUrl}/api/contract/analyze`, {
         method: 'POST',
         body: formData,
       });
